@@ -141,7 +141,7 @@
         <button onclick="addTask()">Add Task</button>
     </div>
 
-    <h3>My Tasks</h3>
+    <h3>My Tasks (<span id="taskCount">0</span>)</h3>
 
     <div id="taskList"></div>
 
@@ -156,6 +156,7 @@
     async function loadTasks() {
         const response = await fetch("/api/tasks");
         const tasks = await response.json();
+        document.getElementById("taskCount").textContent = tasks.length;
 
         const list = document.getElementById("taskList");
         list.replaceChildren();
